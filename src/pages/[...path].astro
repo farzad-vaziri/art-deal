@@ -1,0 +1,8 @@
+---
+import { routes, renderPage } from '../site.ts';
+export function getStaticPaths() {
+  return routes.map(path => ({ params: { path: path || undefined } }));
+}
+const page = renderPage(Astro.params.path || '');
+---
+<Fragment set:html={page} />
