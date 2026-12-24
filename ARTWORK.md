@@ -21,3 +21,50 @@ OpenAI Image Generation, December 2026. Generated for this prototype. These imag
 - gallery.webp — Imagined London exhibition installation.
 
 The site uses no portraits of purported artists, commercial inventory, live applications or unconfirmed event listings.
+
+## Five visual essays
+
+The following 30 works and two additional covers were made with OpenAI Image Generation for the same prototype. The generated images are separate from the historical sources above.
+
+|File|Title|
+|---|---|
+|borrowed-0.webp|Borrowed Worlds — cover|
+|borrowed-1.webp|A Change in the Weather|
+|borrowed-2.webp|Tea at the Wrong Scale|
+|borrowed-3.webp|Her Majesty’s Appliances|
+|borrowed-4.webp|The Needle Drops|
+|borrowed-5.webp|The Show Kitchen|
+|borrowed-6.webp|The Long Way Home|
+|garden-1.webp|The Water Between|
+|garden-2.webp|The Heron’s Hour|
+|garden-3.webp|The Orchard Above|
+|garden-4.webp|A Thread of Indigo|
+|garden-5.webp|A Measure of Water|
+|garden-6.webp|The Simurgh’s Shadow|
+|noise-0.webp|Beautiful Noise — cover|
+|noise-1.webp|Plugged In|
+|noise-2.webp|Silver at Full Volume|
+|noise-3.webp|Wind Beneath Me|
+|noise-4.webp|Private Audience|
+|noise-5.webp|Feedback|
+|noise-6.webp|After the Set|
+|silence-1.webp|An Arch Learns to Lean|
+|silence-2.webp|Once a Border|
+|silence-3.webp|The Missing Neighbour|
+|silence-4.webp|A Narrow Interval|
+|silence-5.webp|Four Bodies|
+|silence-6.webp|Noon, Reduced|
+|traces-1.webp|Salt Line|
+|traces-2.webp|Between Services|
+|traces-3.webp|The Last Glass of Tea|
+|traces-4.webp|A Second Exposure|
+|traces-5.webp|The City from One Roof|
+|traces-6.webp|What Was Packed|
+
+## Text in the pictures
+
+Excerpts are typeset separately from the image. English readings are our own.
+
+- A Change in the Weather — [Hafez, Ghazal 374](https://ganjoor.net/hafez/ghazal/sh374) · طرحی نو دراندازیم · Let us devise a new design.
+- Wind Beneath Me — [Al-Mutanabbi, Baqāʾī shāʾa](https://www.aldiwan.net/poem10117.html) · على قلق كأن الريح تحتي · Restless, as if the wind were beneath me.
+- Silver at Full Volume — [Kabir, Mokon kahan dhundhe bande](https://www.hindwi.org/sabad/mokon-kahan-dhundhe-bande-kabir-sabad) · मोकों कहाँ ढूँढ़े बंदे · Where do you look for me, friend?
