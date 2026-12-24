@@ -38,16 +38,35 @@ function select(n) {
 if(hero) stepControls(hero,delta=>select(slide+delta));
 const works=[...document.querySelectorAll('[data-art]')];
 let current=0;
+// Fit the image and the live poetry layer to the same rectangle.
+const stage=one('.stage',dialog);
+const frame=one('.frame',stage);
+const fullImg=one('img',frame);
+function fitFrame(){
+  if(!dialog.open || !fullImg.naturalWidth) return;
+  const scale=Math.min(stage.clientWidth*(innerWidth<=760?1:.89)/fullImg.naturalWidth,stage.clientHeight*.94/fullImg.naturalHeight);
+  frame.style.width=fullImg.naturalWidth*scale+'px';
+  frame.style.height=fullImg.naturalHeight*scale+'px';
+  frame.style.visibility='visible';
+}
+new ResizeObserver(fitFrame).observe(stage);
+fullImg.addEventListener('load',fitFrame);
 function view(n) {
   current=(n+works.length)%works.length;
   const btn=works[current], img=one('img',btn.closest('article')||btn);
   const target=one('img',dialog);
+  frame.style.visibility='hidden';
+  one('.poem',frame)?.remove();
+  const verse=one('.poem',btn);
+  if(verse)frame.append(verse.cloneNode(true));
   target.src=img.src;
+  requestAnimationFrame(fitFrame);
   target.alt=img.alt;
   one('strong',dialog).textContent=btn.dataset.label;
-  one('.rail span',dialog).textContent=btn.dataset.credit;
+  const reading=btn.closest('figure')?.querySelector('.reading');
+  one('.rail span',dialog).textContent=btn.dataset.credit+(reading?' · '+reading.textContent.replace(' ↗',''):'');
 }
-works.forEach((btn,i)=>btn.onclick=()=>{view(i);dialog.showModal()});
+works.forEach((btn,i)=>btn.onclick=()=>{view(i);dialog.showModal();fitFrame()});
 if(works.length<2) one('.controls',dialog).hidden=true;
 stepControls(dialog,delta=>view(current+delta));
 one('.close',dialog).onclick=()=>dialog.close();

@@ -1,4 +1,4 @@
-import { artists, brand, museum, shows, works } from './collection.ts';
+import { artists, brand, captions, dimensions, museum, shows, verses, works } from './collection.ts';
 
 const nav = ['Exhibitions','Artists','Projects','About','Open Calls','Contact'];
 const slug = (s:string)=>s.toLowerCase().replaceAll(' ','-');
@@ -14,22 +14,36 @@ export function renderPage(path:string){
  const to=(dest='')=>root+(dest?dest+'/':'');
  const src=(k:string)=>root+'art/'+k+'.webp';
  const link=(href:string,label:string)=>`<a class="link" href="${to(href)}">${label}${arrow}</a>`;
- const img=(k:string,first=false)=>`<img ${first?'fetchpriority="high"':'loading="lazy"'} src="${src(k)}" alt="${works[k][2]}">`;
+ const size=(k:string)=>dimensions[k] ? `width="${dimensions[k][0]}" height="${dimensions[k][1]}"` : "";
+ const img=(k:string,first=false)=>`<img ${size(k)} ${first?'fetchpriority="high"':'loading="lazy"'} src="${src(k)}" alt="${works[k][2]}">`;
  const logo=`<a class="logo" href="${root}" aria-label="${brand} home">${flower}${brand}</a>`;
  const links=nav.map(n=>`<a href="${to(slug(n))}" ${path.split('/')[0]===slug(n)?'aria-current="page"':''}>${n}${n==='Contact'?arrow:''}</a>`).join('');
  const header=`<header><a class="skip" href="#main">Skip to content</a>${logo}<button id="menu" aria-expanded="false" aria-controls="nav">Menu <span></span></button><nav id="nav" aria-label="Main">${links}</nav></header>`;
  const footer=`<footer><div>${logo}<span>Independent art representation<br>and exhibitions · London, UK</span></div><div class="footnav">${links}</div><div class="legal"><span>© 2026 Epoch Ltd</span><a href="${to('credits')}">Prototype · Image credits</a><a href="#top">Back to top ↑</a></div></footer>`;
  const controls=(prefix:string)=>`<div class="controls"><button aria-label="Previous ${prefix}" data-step="-1">${arrow}</button><button aria-label="Next ${prefix}" data-step="1">${arrow}</button></div>`;
- const dialog=`<dialog aria-label="Artwork viewer"><button class="close" aria-label="Close artwork">${close}</button><div class="stage"><img alt=""></div><div class="rail"><div aria-live="polite"><strong></strong><span></span></div>${controls('artwork')}</div></dialog>`;
+ const dialog=`<dialog aria-label="Artwork viewer"><button class="close" aria-label="Close artwork">${close}</button><div class="stage"><div class="frame"><img alt=""></div></div><div class="rail"><div aria-live="polite"><strong></strong><span></span></div>${controls('artwork')}</div></dialog>`;
  const enlarge=(k:string)=>`data-art="${k}" data-label="${works[k][0]}" data-credit="${works[k][1]}${k.startsWith('m')?' · The Met, Open Access':''}" aria-label="Enlarge ${works[k][0]}"`;
  const figure=(k:string,first=false)=>`<figure><button class="enlarge" ${enlarge(k)}>${img(k,first)}<span>${viewer}</span></button><figcaption>${works[k][0]}<small>${works[k][1]} ${k.startsWith('m')?` · <a href="${museum(k)}">The Met ↗</a>`:''}</small></figcaption></figure>`;
+ const plate=(k:string,i:number)=>{
+   const v=verses[k];
+   const print=v?`<bdi class="poem" lang="${v.lang}" dir="${v.dir}">${v.quote}</bdi>`:'';
+   const credit=v?`<small class="reading">“${v.english.replace(/\.$/,'')}” · <a href="${v.url}">${v.by} ↗</a></small>`:'';
+   return `<figure class="plate">
+     <button class="enlarge" ${enlarge(k)}><span class="print">${img(k)}${print}</span><span class="magnify">${viewer}</span></button>
+     <figcaption><div class="plate-line"><small>${count(i+1)} / 06</small><h3>${works[k][0]}</h3></div><p>${captions[k]}</p>${credit}</figcaption>
+   </figure>`;
+ };
+ const series=(id:string)=>`<section class="essay" aria-label="Six works">
+    <div class="essay-title"><h2>Visual essay</h2><small>Six AI-generated studies</small></div>
+    <div class="plates ${id}">${Array.from({length:6},(_,i)=>plate(id+'-'+(i+1),i)).join('')}</div>
+ </section>`;
  const label=(s:string)=>`<span class="label">${s}</span>`;
  const intro=(k:string,t:string,d:string)=>`<div class="intro">${label(k)}<h1>${t}</h1><p>${d}</p></div>`;
  const section=(title:string,body:string)=>`<section class="pair"><h2>${title}</h2><div>${body}</div></section>`;
  const cards=`<div class="cards">${shows.map((s,i)=>`<a class="card" href="${to('exhibitions/'+s.slug)}"><div>${img(s.art)}</div><small>Study ${count(i+1)} &nbsp; / &nbsp; ${s.focus}</small><h3>${s.title}${arrow}</h3></a>`).join('')}</div>`;
  const showcase=`<section class="hero" aria-roledescription="carousel" aria-label="Featured exhibitions"><h1 class="sr">Featured exhibitions</h1>
  ${shows.map((s,i)=>`<article class="slide" ${i?'inert aria-hidden="true"':'data-active'}><img class="back" src="${src(s.art)}" alt="${works[s.art][2]}" ${!i?'fetchpriority="high"':'fetchpriority="low"'}><div class="hero-copy">${label('Featured exhibition')}<h2>${s.top}<br><em>${s.bottom}</em></h2><p>${s.theme}</p><a class="cta" href="${to('exhibitions/'+s.slug)}">Explore exhibition ${arrow}</a></div><button class="full" ${enlarge(s.art)}>${viewer}</button></article>`).join('')}
- <div class="stepper">${controls('exhibition')}<div class="progress" aria-live="polite"><span>01</span><i></i>${count(shows.length)}</div></div></section>`;
+ <div class="stepper">${controls('exhibition')}<div class="progress" style="--total:${shows.length}" aria-live="polite"><span>01</span><i></i>${count(shows.length)}</div></div></section>`;
  const about=`<div class="agency"><div class="kicker">${flower} The agency</div><div><h2>${brand} is an independent art representation and exhibition agency based in London, working with artists across the Middle East and South Asia.</h2>${link('about','About the agency')}</div></div>`;
  const projectCopy=section('Commissions','<p>Ten cities, one question. What place would you still recognise if its landmarks disappeared? This proposed commission invites ten artists to respond in their own medium, from a painted detail of a doorway to a photograph of the morning light.</p>'+link('open-calls','View sample brief'))+
  section('Gallery partnerships','<p>A host gallery brings a room and its local audience. We bring the exhibition proposal, work with the artists on selection and coordinate transport, installation and the exhibition text. The room study below imagines how a small group of manuscript paintings might share a wall.</p>'+figure('gallery'))+
@@ -43,13 +57,13 @@ export function renderPage(path:string){
    content=showcase+`<div class="wrap">${about}<section class="programme"><div class="row"><h2>Exhibition studies</h2>${link('exhibitions','All exhibitions')}</div>${cards}</section><section class="split">${figure('gallery')}<div>${label('Projects')}<h2>A gallery in motion</h2><p>We work with artists and partner venues to take an idea from the first studio conversation to the exhibition floor. Each project finds its own home.</p>${link('projects','Explore projects')}</div></section></div>`;
  }else if(study){
    const next=shows[(shows.indexOf(study)+1)%shows.length];
-   content=`<div class="wrap">${intro('Exhibition concept · '+count(shows.indexOf(study)+1),study.title,study.theme)}${figure(study.art,true)}${section('Curatorial note','<p>'+study.note+'</p><p>'+study.story+'</p>')}<section class="programme"><h2>Works in dialogue</h2><p>Museum references for a proposed exhibition. No loans or participation are implied.</p><div class="grid">${study.works.map(k=>figure(k)).join('')}</div></section><div class="next">${link('exhibitions','All exhibitions')}${link('exhibitions/'+next.slug,'Next · '+next.title)}</div></div>`;
+   content=`<div class="wrap">${intro('Exhibition concept · '+count(shows.indexOf(study)+1),study.title,study.theme)}${figure(study.art,true)}${section('Curatorial note','<p>'+study.note+'</p><p>'+study.story+'</p>')}${series(study.series)}${study.works.length?`<section class="programme"><h2>Works in dialogue</h2><p>Museum references for a proposed exhibition. No loans or participation are implied.</p><div class="grid">${study.works.map(k=>figure(k)).join('')}</div></section>`:''}<div class="next">${link('exhibitions','All exhibitions')}${link('exhibitions/'+next.slug,'Next · '+next.title)}</div></div>`;
  }else if(artist){
    const s=shows.find(s=>s.works.includes(artist.art))!;
    content=`<div class="wrap"><div class="split bio"><div>${label('Historical reference')}<h1>${artist.name}</h1><small>${artist.place} · ${artist.period}</small><p>${artist.text}</p>${link('exhibitions/'+s.slug,s.title)}</div>${figure(artist.art,true)}</div><div class="next">${link('artists','All artists')}${link('credits','Sources and credits')}</div></div>`;
  }else{
    const pages:Record<string,string>={
-   exhibitions:intro('Programme','Exhibitions','Three curatorial studies for future shows. The works are presented here as references for the proposed exhibitions.')+cards,
+   exhibitions:intro('Programme','Exhibitions','Five curatorial studies for future shows. Each pairs a visual essay of six new images with a different way of looking at place, pattern or identity.')+cards,
    artists:intro('Research index','Artists','Historical artists whose work informs our exhibition studies. These profiles are for research and do not imply representation.')+`<div class="index">${artists.map(a=>`<a href="${to('artists/'+a.slug)}"><div>${img(a.art)}</div><h2>${a.name}</h2><span>${a.place} · ${a.period}</span>${arrow}</a>`).join('')}</div>`,
    projects:intro('The agency','Projects','A project can begin with a single work, an invitation from a gallery or a question shared by artists in different cities.')+projectCopy,
    about:intro('London · United Kingdom','About the agency',brand+' represents artists internationally and produces exhibitions with partner venues across the UK and Europe.')+figure('gallery',true)+
@@ -65,7 +79,8 @@ export function renderPage(path:string){
     section('General enquiries','<p>For press, research and collector enquiries, please include the artist or exhibition title. We will publish contact details when the agency launches.</p><button disabled class="inactive">Enquiries closed</button>'),
    credits:intro('Public prototype','Image credits','Exhibition ideas and installation views are illustrative. The agency makes no claim to represent these historical artists, hold the works or offer them for sale.')+
     section('The Met','<p>Public-domain images from The Metropolitan Museum of Art, New York, released under CC0 through its <a href="https://www.metmuseum.org/hubs/open-access">Open Access programme</a>.</p>'+Object.keys(works).filter(k=>k.startsWith('m')).map(k=>`<p><a href="${museum(k)}">${works[k][0]} ↗</a><small>${works[k][1]}</small></p>`).join(''))+
-    section('Visual studies','<p>The three exhibition covers and the imagined gallery interior were generated with OpenAI for this prototype. They are illustrative images of proposed projects.</p>')};
+    section('Visual studies','<p>The five covers, thirty works in the visual essays and gallery interior are AI-generated illustrations for this prototype, made with OpenAI. The scenes, characters and exhibitions are imagined. The museum images above remain separate historical references.</p>')+
+    section('Poetry in the prints','<p>Short excerpts appear in their original scripts. The English readings here are our own. Follow each poet’s name to read the source.</p>'+Object.entries(verses).map(([k,v])=>`<p><bdi lang="${v.lang}" dir="${v.dir}">${v.quote}</bdi><small>${v.english}</small><small><a href="${v.url}">${v.by} ↗</a> · ${v.title} · ${works[k][0]}</small></p>`).join(''))};
    content='<div class="wrap inner">'+pages[path]+'</div>';
  }
  return `<!doctype html>

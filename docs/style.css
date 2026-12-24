@@ -50,14 +50,14 @@ nav a:hover:after,nav [aria-current]:after,.footnav a:hover:after{transform:scal
 .stepper{left:var(--gutter)}
 .full{right:4.65%}
 .controls,.progress{display:flex;align-items:center;gap:10px}
-.controls button,.full,.close,.enlarge span{width:45px;height:45px;display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;transition:background .3s,color .3s}
+.controls button,.full,.close,.enlarge>span:last-child{width:45px;height:45px;display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;transition:background .3s,color .3s}
 .full{background:#10170f33}
 .controls svg{width:21px}
 .controls button:first-child svg{transform:rotate(180deg)}
 .controls button:hover,.full:hover,.close:hover{background:var(--paper);color:var(--ink)}
 .progress{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.06em;gap:14px}
 .progress i{width:clamp(86px,8.4vw,180px);height:1px;background:#ffffff59;position:relative}
-.progress i:after{content:'';display:block;background:white;width:33.333%;height:2px;position:absolute;top:-.5px;transform:translateX(calc(var(--pos) * 100%));transition:transform .42s}
+.progress i:after{content:'';display:block;background:white;width:calc(100% / var(--total));height:2px;position:absolute;top:-.5px;transform:translateX(calc(var(--pos) * 100%));transition:transform .42s}
 .wrap,footer{padding-inline:var(--gutter)}
 .agency,.pair{display:grid;grid-template-columns:29% 1fr;padding-block:clamp(65px,6.5vw,128px);align-items:start}
 .kicker{color:var(--red);margin-top:9px;gap:13px}
@@ -91,7 +91,7 @@ nav a:hover:after,nav [aria-current]:after,.footnav a:hover:after{transform:scal
 .wrap>figure img{max-height:76vh;object-fit:contain}
 .enlarge{display:block;width:100%;overflow:hidden;position:relative;cursor:zoom-in}
 .enlarge img{transition:transform .7s ease}
-.enlarge span{position:absolute;right:15px;bottom:15px;color:white;background:#14120f77}
+.enlarge>span:last-child{position:absolute;right:15px;bottom:15px;color:white;background:#14120f77}
 figcaption{font:clamp(21px,1.7vw,37px)/1.18 var(--serif);margin-top:15px;letter-spacing:-.02em}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw}
 .grid figure:nth-child(2){margin-top:5vw}
@@ -113,8 +113,8 @@ body:has(dialog[open]){overflow:hidden}
 dialog{background:#171714;color:white;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#171714}
-.stage{display:grid;place-items:center;flex:1;min-height:0;padding:30px 6%;position:relative}
-.stage img{position:absolute;width:89%;height:93%;object-fit:contain}
+.stage{display:grid;place-items:center;flex:1;min-height:0;position:relative;overflow:hidden}
+.stage img{width:100%;height:100%;object-fit:contain}
 .rail{padding:16px 5% 25px}
 .rail strong{display:block;font:clamp(21px,1.8vw,36px)/1.15 var(--serif)}
 .rail span{font-size:14px;color:#dbd5cc}
@@ -179,3 +179,60 @@ footer{padding-block:42px 28px}.footnav{display:grid;grid-template-columns:1fr 1
 .rail span{font-size:13px}.stage img{width:100%;height:100%}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Five exhibition studies */
+.cards{row-gap:clamp(38px,4vw,82px)}
+@media(min-width:761px){
+ .cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .card{grid-column:span 2}
+ .card:nth-last-child(-n+2){grid-column:span 3}
+ .card:nth-last-child(-n+2) img{aspect-ratio:1.72}
+}
+.slide:nth-of-type(4) .back{object-position:55% 48%}
+.slide:nth-of-type(5) .back{object-position:65% 45%}
+.essay{border-top:1px solid var(--line);padding-block:5.5vw 7vw}
+.essay-title{display:flex;align-items:baseline;gap:14px;justify-content:space-between;margin-bottom:4vw}
+.essay-title small,.plate-line small{letter-spacing:.13em;text-transform:uppercase;font-size:clamp(10px,.8vw,15px);color:var(--red)}
+.plates{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;row-gap:clamp(48px,6.6vw,150px)}
+.plate{min-width:0}
+.plate:nth-child(odd){grid-column:1/6}
+.plate:nth-child(even){grid-column:7/-1}
+:is(.garden,.traces) .plate:first-child,.borrowed .plate:nth-child(3){grid-column:1/8}
+:is(.garden,.traces) .plate:nth-child(2),.borrowed .plate:nth-child(4){grid-column:9/-1}
+.garden .plate:nth-child(3),.silence .plate:nth-child(3){grid-column:1/5}
+.garden .plate:nth-child(4),.silence .plate:nth-child(4){grid-column:6/-1}
+.noise .plate:nth-child(2){grid-column:8/-1}
+.plate figcaption{margin-top:20px}
+.plate-line{display:flex;align-items:baseline;gap:14px}
+.plate-line h3{font-size:clamp(27px,2.4vw,52px);line-height:1.1}
+.plate-line small{flex:none;font-variant-numeric:tabular-nums}
+.plate p{margin-top:10px;font:clamp(15px,1.08vw,21px)/1.55 Arial,sans-serif;letter-spacing:normal;color:#504c44;max-width:57ch}
+.reading{line-height:1.65}
+.print,.frame{position:relative;display:block;container-type:inline-size}
+.print{width:100%;overflow:hidden;transition:transform .65s ease}
+.plate .enlarge:hover img{transform:none}
+@media (hover:hover){.plate .enlarge:hover .print{transform:scale(1.015)}}
+.frame{position:absolute}
+.poem{display:block;position:absolute;text-align:center;line-height:1.3;letter-spacing:0;white-space:nowrap;pointer-events:none}
+.poem[lang=fa]{color:#1d2730;font-family:"Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif;font-weight:700;font-size:9cqi;bottom:2.8%;width:100%}
+.poem[lang=ar]{color:#171412;top:7.3%;width:100%;font:900 9.5cqi/1.45 "Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif;transform:rotate(-3deg)}
+.poem[lang=hi]{bottom:10%;left:5%;color:#0e0e0d;background:#ecff48;padding:.15em .38em;transform:rotate(-6deg);font:800 6cqi/1.4 "Nirmala UI","Kohinoor Devanagari","Noto Sans Devanagari",sans-serif}
+@media(max-width:760px) and (orientation:portrait){
+ .stage{margin-top:62px}
+ .close{top:12px;right:12px}
+}
+@media(max-width:760px){
+ .essay{padding-block:45px}
+ .essay-title{display:block;margin-bottom:30px}
+ .plates{display:flex;align-items:stretch;flex-direction:column;gap:48px}
+ .plate-line{gap:12px}
+ .plate figcaption{margin-top:14px}
+ .slide:nth-of-type(4) .back{object-position:58% center}
+ .slide:nth-of-type(5) .back{object-position:73% center}
+ .slide:nth-of-type(n+4):after{background:linear-gradient(0deg,#060509d9,rgba(10,9,10,.54) 49%,transparent 87%)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .rail{flex-direction:row;align-items:center;padding:5px 5% 10px}
+ .rail strong{font-size:18px}
+ .rail span{font-size:12px}
+}

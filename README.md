@@ -14,7 +14,7 @@ Run `npm run snapshot` and `npm run check:links` from the repository root with N
 
 ## Editing the programme
 
-- src/collection.ts holds the temporary name, exhibitions, artists, attribution, captions and alt text. Keep the three-feature carousel progress proportions in style.css in sync with the show count.
+- src/collection.ts holds the temporary name, exhibitions, artists, attribution, captions and alt text. The carousel counts studies automatically. Each study has six numbered plates. Verse text is rendered as live type in both the gallery and the viewer.
 - src/site.ts contains shared layouts and editorial copy. Escape special HTML characters before introducing dynamic or untrusted data.
 - public/ holds the stylesheet, keyboard and touch interactions, mark and optimised images. See [ARTWORK.md](ARTWORK.md) for the source register.
 - Keep sample labels, disabled enquiries and noindex in place until the artist agreements, programme and public identity have been verified. No trackers, backend, forms or cookies are used.
